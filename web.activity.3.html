@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>User Registration and Login</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #eef2ff;
+}
+
+header {
+  background: #172554;
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+
+.container {
+  background: white;
+  width: 90%;
+  max-width: 450px;
+  margin: 35px auto;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px #ccc;
+}
+
+h2 {
+  text-align: center;
+  color: #172554;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 20px;
+}
+
+.tabs button {
+  flex: 1;
+  padding: 10px 5px;
+  font-size: 13px;
+}
+
+label {
+  display: block;
+  margin-top: 12px;
+  font-weight: bold;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  margin-top: 7px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border: 2px solid #2563eb;
+}
+
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px;
+  margin-top: 15px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1e40af;
+}
+
+.submit {
+  width: 100%;
+}
+
+.form-page {
+  display: none;
+}
+
+.form-page.active {
+  display: block;
+}
+
+.message {
+  text-align: center;
+  margin-top: 15px;
+  font-weight: bold;
+  color: #16803d;
+}
+
+.error {
+  color: red;
+}
+
+footer {
+  text-align: center;
+  background: #172554;
+  color: white;
+  padding: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>MyAccount</h1>
+<p>User Registration and Login Interface</p>
+</header>
+
+<div class="container">
+
+<div class="tabs">
+<button onclick="showPage('register')">Register</button>
+<button onclick="showPage('login')">Login</button>
+<button onclick="showPage('recover')">Recover</button>
+<button onclick="showPage('profile')">Profile</button>
+</div>
+
+<!-- Registration -->
+
+<div id="register" class="form-page active">
+
+<h2>Create Account</h2>
+
+<form onsubmit="registerUser(event)">
+
+<label>Full Name</label>
+<input type="text" id="name"
+placeholder="Enter your name" required>
+
+<label>Email Address</label>
+<input type="email" id="regEmail"
+placeholder="Enter your email" required>
+
+<label>Password</label>
+<input type="password" id="regPassword"
+placeholder="Minimum 8 characters"
+minlength="8" required>
+
+<label>Confirm Password</label>
+<input type="password" id="confirmPassword"
+placeholder="Confirm password" required>
+
+<button class="submit" type="submit">
+Register Now
+</button>
+
+</form>
+</div>
+
+<!-- Login -->
+
+<div id="login" class="form-page">
+
+<h2>User Login</h2>
+
+<form onsubmit="loginUser(event)">
+
+<label>Email Address</label>
+<input type="email" id="loginEmail"
+placeholder="Enter email" required>
+
+<label>Password</label>
+<input type="password" id="loginPassword"
+placeholder="Enter password" required>
+
+<button class="submit" type="submit">
+Login
+</button>
+
+</form>
+
+<p style="text-align:center">
+<a href="#" onclick="showPage('recover')">
+Forgot Password?
+</a>
+</p>
+
+</div>
+
+<!-- Password Recovery -->
+
+<div id="recover" class="form-page">
+
+<h2>Recover Password</h2>
+
+<form onsubmit="recoverPassword(event)">
+
+<label>Registered Email</label>
+<input type="email" id="recoverEmail"
+placeholder="Enter registered email" required>
+
+<button class="submit" type="submit">
+Reset Password
+</button>
+
+</form>
+
+</div>
+
+<!-- Profile Setup -->
+
+<div id="profile" class="form-page">
+
+<h2>Profile Setup</h2>
+
+<form onsubmit="saveProfile(event)">
+
+<label>Full Name</label>
+<input type="text" id="profileName"
+placeholder="Enter full name" required>
+
+<label>Email</label>
+<input type="email" id="profileEmail"
+placeholder="Enter email" required>
+
+<label>About Me</label>
+<textarea id="about"
+placeholder="Write about yourself"></textarea>
+
+<button class="submit" type="submit">
+Save Profile
+</button>
+
+</form>
+
+</div>
+
+<p id="message" class="message"></p>
+
+</div>
+
+<footer>
+<p>© 2026 MyAccount. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+// Switch between pages
+
+function showPage(page) {
+
+  document.querySelectorAll(".form-page")
+  .forEach(p => p.classList.remove("active"));
+
+  document.getElementById(page)
+  .classList.add("active");
+
+  document.getElementById("message").innerHTML = "";
+}
+
+// Registration
+
+function registerUser(event) {
+
+  event.preventDefault();
+
+  let password =
+  document.getElementById("regPassword").value;
+
+  let confirm =
+  document.getElementById("confirmPassword").value;
+
+  if (password !== confirm) {
+    showMessage("Passwords do not match!", true);
+    return;
+  }
+
+  showMessage("Registration form validated successfully!");
+}
+
+// Login
+
+function loginUser(event) {
+
+  event.preventDefault();
+
+  showMessage(
+    "Login form validated! Backend authentication is required."
+  );
+}
+
+// Password recovery
+
+function recoverPassword(event) {
+
+  event.preventDefault();
+
+  showMessage(
+    "Recovery form validated! Connect a backend to send a reset link."
+  );
+}
+
+// Profile
+
+function saveProfile(event) {
+
+  event.preventDefault();
+
+  showMessage("Profile details validated successfully!");
+}
+
+// Display messages
+
+function showMessage(text, error = false) {
+
+  let message = document.getElementById("message");
+
+  message.innerHTML = text;
+
+  message.className = error
+  ? "message error"
+  : "message";
+}
+
+</script>
+
+</body>
+</html>

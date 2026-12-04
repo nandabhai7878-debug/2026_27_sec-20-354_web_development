@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>TastyBite Restaurant</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fffaf5;
+  color: #333;
+}
+
+header {
+  background: #291c17;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+header h1 {
+  color: #f4c47d;
+  font-size: 35px;
+}
+
+nav {
+  background: #70432c;
+  padding: 15px;
+  text-align: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 12px;
+  font-weight: bold;
+}
+
+.hero {
+  background: #ead9c8;
+  padding: 65px 20px;
+  text-align: center;
+}
+
+.hero h2 {
+  font-size: 35px;
+  color: #542d1b;
+}
+
+section {
+  padding: 35px 20px;
+  text-align: center;
+}
+
+h2 {
+  color: #70432c;
+}
+
+.menu {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  width: 240px;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px #ddd;
+}
+
+.card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.price {
+  color: #21834a;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+button {
+  background: #70432c;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #a66b43;
+}
+
+.chef {
+  display: inline-block;
+  background: white;
+  padding: 15px;
+  margin: 10px;
+  width: 220px;
+  border-radius: 10px;
+}
+
+.chef img {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.review {
+  background: #f1e5d9;
+  padding: 25px;
+  margin: 15px auto;
+  max-width: 550px;
+  border-radius: 10px;
+}
+
+form {
+  background: white;
+  max-width: 450px;
+  margin: auto;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px #ddd;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+footer {
+  background: #291c17;
+  color: white;
+  padding: 25px;
+  text-align: center;
+}
+
+@media(max-width:600px) {
+  nav a {
+    display: inline-block;
+    margin: 7px;
+  }
+
+  .hero h2 {
+    font-size: 25px;
+  }
+
+  .card {
+    width: 90%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>TastyBite Restaurant</h1>
+<p>Delicious Food, Happy Moments!</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#menu">Menu</a>
+<a href="#chefs">Chefs</a>
+<a href="#reviews">Reviews</a>
+<a href="#booking">Reservation</a>
+</nav>
+
+<div class="hero" id="home">
+<h2>Welcome to TastyBite</h2>
+<p>Experience the taste of delicious food.</p>
+<button onclick="showMessage()">
+Explore Now
+</button>
+</div>
+
+<section id="menu">
+<h2>Our Food Menu</h2>
+
+<div class="menu">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1563379091339-03246963d96a?w=500">
+<h3>Chicken Biryani</h3>
+<p class="price">₹220</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=500">
+<h3>Masala Dosa</h3>
+<p class="price">₹80</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=500">
+<h3>Paneer Curry</h3>
+<p class="price">₹180</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=500">
+<h3>Chocolate Milkshake</h3>
+<p class="price">₹100</p>
+</div>
+
+</div>
+</section>
+
+<section id="chefs">
+<h2>Meet Our Chefs</h2>
+
+<div class="chef">
+<img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=400">
+<h3>Chef Rahul</h3>
+<p>Head Chef</p>
+</div>
+
+<div class="chef">
+<img src="https://images.unsplash.com/photo-1583394293214-28ded15ee548?w=400">
+<h3>Chef Priya</h3>
+<p>Dessert Specialist</p>
+</div>
+
+</section>
+
+<section>
+<h2>Restaurant Ambience</h2>
+<img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900"
+style="width:90%;max-width:700px;border-radius:12px;">
+<p>Enjoy delicious food in a beautiful atmosphere.</p>
+</section>
+
+<section id="reviews">
+<h2>Customer Reviews</h2>
+
+<div class="review">
+<h3>★★★★★</h3>
+<p>"Amazing food and excellent service!"</p>
+<h4>- Customer 1</h4>
+</div>
+
+<div class="review">
+<h3>★★★★★</h3>
+<p>"Very beautiful restaurant and tasty food."</p>
+<h4>- Customer 2</h4>
+</div>
+</section>
+
+<section>
+<h2>Opening Hours</h2>
+<p>Monday - Friday: 9 AM - 10 PM</p>
+<p>Saturday - Sunday: 9 AM - 11 PM</p>
+</section>
+
+<section>
+<h2>Our Location</h2>
+<p>Main Road, Vijayawada, Andhra Pradesh</p>
+</section>
+
+<section id="booking">
+<h2>Book Your Table</h2>
+
+<form onsubmit="bookTable(event)">
+
+<input type="text" id="name"
+placeholder="Your Name" required>
+
+<input type="email" id="email"
+placeholder="Your Email" required>
+
+<input type="number" id="guests"
+placeholder="Number of Guests"
+min="1" required>
+
+<input type="date" id="date" required>
+
+<input type="time" id="time" required>
+
+<button type="submit">
+Reserve Table
+</button>
+
+</form>
+</section>
+
+<footer>
+<h2 style="color:#f4c47d">
+TastyBite Restaurant
+</h2>
+<p>Thank you for visiting us!</p>
+<p>© 2026 TastyBite. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+function showMessage() {
+  alert("Welcome to TastyBite Restaurant!");
+}
+
+function bookTable(event) {
+
+  event.preventDefault();
+
+  let name = document.getElementById("name").value;
+  let guests = document.getElementById("guests").value;
+  let date = document.getElementById("date").value;
+  let time = document.getElementById("time").value;
+
+  alert(
+    "Table Reservation Successful!\n" +
+    "Name: " + name +
+    "\nGuests: " + guests +
+    "\nDate: " + date +
+    "\nTime: " + time
+  );
+
+}
+
+</script>
+
+</body>
+</html>
