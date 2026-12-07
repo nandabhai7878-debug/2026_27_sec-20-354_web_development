@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delicious Restaurant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fffaf0;
+        }
+
+        header {
+            background: #8b0000;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            background: #333;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+            font-weight: bold;
+        }
+
+        .home {
+            background: url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4")
+            center/cover;
+            height: 400px;
+            color: white;
+            text-align: center;
+            padding-top: 130px;
+        }
+
+        .home h2 {
+            font-size: 40px;
+        }
+
+        .home p {
+            font-size: 20px;
+            margin: 15px;
+        }
+
+        section {
+            padding: 40px;
+            text-align: center;
+        }
+
+        .menu {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .item {
+            background: white;
+            width: 220px;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #aaa;
+        }
+
+        .item img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .item h3 {
+            margin: 10px;
+        }
+
+        .item p {
+            color: #8b0000;
+            font-weight: bold;
+        }
+
+        button {
+            background: #8b0000;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin-top: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #ff4500;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🍽 Delicious Restaurant</h1>
+    <p>Fresh Food | Great Taste | Happy Life</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<div class="home" id="home">
+    <h2>Welcome to Our Restaurant</h2>
+    <p>Enjoy Delicious Food With Your Family</p>
+    <button onclick="showMessage()">Order Now</button>
+</div>
+
+<section id="about">
+    <h2>About Us</h2>
+    <p>
+        Welcome to Delicious Restaurant!
+        We serve fresh, tasty and healthy food
+        with excellent customer service.
+    </p>
+</section>
+
+<section id="menu">
+    <h2>Our Food Menu</h2>
+
+    <div class="menu">
+
+        <div class="item">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd">
+            <h3>Burger</h3>
+            <p>₹120</p>
+            <button onclick="order('Burger')">Order Now</button>
+        </div>
+
+        <div class="item">
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591">
+            <h3>Pizza</h3>
+            <p>₹250</p>
+            <button onclick="order('Pizza')">Order Now</button>
+        </div>
+
+        <div class="item">
+            <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624">
+            <h3>Noodles</h3>
+            <p>₹150</p>
+            <button onclick="order('Noodles')">Order Now</button>
+        </div>
+
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contact Us</h2>
+    <p>Address: Hyderabad, India</p>
+    <p>Phone: 9876543210</p>
+    <p>Email: delicious@gmail.com</p>
+</section>
+
+<footer>
+    <p>© 2026 Delicious Restaurant. All Rights Reserved.</p>
+</footer>
+
+<script>
+    function showMessage() {
+        alert("Welcome! Please select your favourite food.");
+    }
+
+    function order(food) {
+        alert("Thank you! You selected " + food);
+    }
+</script>
+
+</body>
+</html>
